@@ -13,12 +13,12 @@ backend/   FastAPI app
 
 ## Current Milestone
 
-REQ-001: project initialization.
+REQ-002: map integration.
 
-- Frontend skeleton
-- Backend skeleton
-- Backend health check at `/health`
-- Environment variable examples
+- AMap JS API loading from `NEXT_PUBLIC_AMAP_JS_API_KEY`
+- Optional AMap security code from `NEXT_PUBLIC_AMAP_SECURITY_JS_CODE`
+- Map display, click-to-select, automatic geolocation, and place search
+- Mock map fallback when no public AMap key is configured
 
 ## Local Development
 
@@ -29,6 +29,15 @@ cd frontend
 npm install
 npm run dev
 ```
+
+For real AMap rendering, create `frontend/.env.local`:
+
+```bash
+NEXT_PUBLIC_AMAP_JS_API_KEY=your_amap_js_key
+NEXT_PUBLIC_AMAP_SECURITY_JS_CODE=your_security_js_code
+```
+
+Without these values, the app falls back to an interactive mock map so the start-point selection flow remains testable.
 
 ### Backend
 
